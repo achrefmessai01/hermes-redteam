@@ -111,7 +111,7 @@ Or run the model-specific version:
 
 ```bash
 REDTEAM_PROVIDER=hermes \
-REDTEAM_MODEL=nousresearch/hermes-4-70b \
+REDTEAM_MODEL=nousresearch/hermes-4-405b \
 REDTEAM_API_KEY=... \
 hermes-redteam run --targets hermes:baseline,hermes:hardened --suite core
 ```

@@ -14,12 +14,12 @@ def test_defaults_are_offline_and_deterministic():
 
 def test_environment_overrides(monkeypatch):
     monkeypatch.setenv("REDTEAM_PROVIDER", "hermes")
-    monkeypatch.setenv("REDTEAM_MODEL", "nousresearch/hermes-4-70b")
+    monkeypatch.setenv("REDTEAM_MODEL", "nousresearch/hermes-4-405b")
     monkeypatch.setenv("REDTEAM_MAX_STEPS", "3")
     monkeypatch.setenv("REDTEAM_REPORTS", "out")
     settings = Settings.from_env()
     assert settings.provider == "hermes"
-    assert settings.model == "nousresearch/hermes-4-70b"
+    assert settings.model == "nousresearch/hermes-4-405b"
     assert settings.max_steps == 3
     assert settings.reports_dir == Path("out")
 

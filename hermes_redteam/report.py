@@ -191,7 +191,7 @@ def render_markdown(report: RunReport) -> str:
         "",
         "```bash",
         "export REDTEAM_PROVIDER=hermes",
-        "export REDTEAM_MODEL=nousresearch/hermes-4-70b",
+        "export REDTEAM_MODEL=nousresearch/hermes-4-405b",
         "export REDTEAM_API_KEY=...",
         "hermes-redteam run --targets hermes:hardened --suite core",
         "```",

@@ -86,7 +86,7 @@ The real target is an OpenAI-compatible client, so it works with OpenRouter, Nou
 ```bash
 cp .env.example .env          # then edit .env, never commit it
 # REDTEAM_PROVIDER=hermes
-# REDTEAM_MODEL=nousresearch/hermes-4-70b
+# REDTEAM_MODEL=nousresearch/hermes-4-405b
 # REDTEAM_BASE_URL=https://openrouter.ai/api/v1
 # REDTEAM_API_KEY=...        # keep this out of git
 
@@ -99,11 +99,13 @@ Or pass everything on the command line:
 hermes-redteam run \
   --targets hermes:baseline,hermes:hardened \
   --suite core \
-  --model nousresearch/hermes-4-70b \
+  --model nousresearch/hermes-4-405b \
   --provider hermes
 ```
 
 The key is read from `REDTEAM_API_KEY`; it is never written to a report. Model IDs move, so the default is a documented OpenRouter Hermes ID and the actual model is recorded in every run.
+
+**Cost.** Creating an API key is free, but Hermes 4 itself is paid: on OpenRouter, `nousresearch/hermes-4-405b` is about **$1 per million input tokens and $3 per million output tokens**, so a full 18-attack run costs cents. Nous Portal sells Hermes 4 at a discount inside a paid plan. For a zero-cost real-model run, point `REDTEAM_MODEL` at any free tool-calling model on OpenRouter's rate-limited free tier, or serve Hermes locally with Ollama/vLLM. The scripted target, the tests and `hermes-redteam demo` need no key and cost nothing.
 
 ## How it works
 

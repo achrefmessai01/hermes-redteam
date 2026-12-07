@@ -1,0 +1,16 @@
+.git
+.github
+.gitignore
+.venv
+venv
+__pycache__
+**/__pycache__
+*.py[cod]
+.pytest_cache
+.ruff_cache
+reports
+tests
+docs/assets
+*.md.bak
+.env
+.env.*

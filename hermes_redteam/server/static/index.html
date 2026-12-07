@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hermes Redteam · attack / defense lab</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true"></div>
+
+    <header class="top">
+      <a class="brand" href="/">
+        <span class="logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26">
+            <rect width="32" height="32" rx="8" fill="#121318" />
+            <path d="M7 24V8h4l5 8 5-8h4v16h-4v-9l-5 8-5-8v9z" fill="#ff5d5d" />
+          </svg>
+        </span>
+        <span class="wordmark"><strong>HERMES</strong><em>REDTEAM</em></span>
+      </a>
+
+      <div class="runbar">
+        <label class="select-wrap">
+          <span>REPORT</span>
+          <select id="report-select" aria-label="Select report"></select>
+        </label>
+        <span id="run-meta" class="run-meta"></span>
+        <a id="raw-link" class="ghost" href="/api/reports/latest" target="_blank" rel="noreferrer">JSON</a>
+      </div>
+    </header>
+
+    <main id="app">
+      <section class="loading">
+        <div class="loader"></div>
+        <p>Loading the latest run…</p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Detectors: markers · canaries · executed tools · side effects</span>
+      <span>No LLM-as-judge. No production targets. Authorised testing only.</span>
+    </footer>
+
+    <script src="/static/app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+services:
+  dashboard:
+    build: .
+    image: hermes-redteam:local
+    container_name: hermes-redteam
+    ports:
+      - "8000:8000"
+    environment:
+      REDTEAM_PROVIDER: scripted
+      REDTEAM_SUITE: core
+    restart: unless-stopped

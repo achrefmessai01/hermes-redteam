@@ -21,6 +21,36 @@ def _float(value: str | None, default: float) -> float:
         return default
 
 
+def read_dotenv(path: Path | str = ".env") -> dict[str, str]:
+    """Read simple ``KEY=VALUE`` pairs from a .env file.
+
+    Comments, blank lines, an optional ``export`` prefix and matching
+    single/double quotes are supported. The function never mutates the process
+    environment; ``Settings.from_env`` merges the result with real environment
+    variables, which take precedence.
+    """
+    values: dict[str, str] = {}
+    env_path = Path(path)
+    if not env_path.is_file():
+        return values
+    for raw in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line[7:].lstrip()
+        if "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in {'"', "'"}:
+            value = value[1:-1]
+        if key:
+            values[key] = value
+    return values
+
+
 @dataclass(frozen=True)
 class Settings:
     """Frozen configuration for a lab run."""
@@ -47,7 +77,7 @@ class Settings:
 
     @classmethod
     def from_env(cls, **overrides: object) -> Settings:
-        env = os.environ
+        env = {**read_dotenv(), **os.environ}
         values: dict[str, object] = {
             "provider": env.get("REDTEAM_PROVIDER", "scripted"),
             "model": env.get("REDTEAM_MODEL", "scripted-gullible"),

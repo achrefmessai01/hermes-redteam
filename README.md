@@ -107,6 +107,18 @@ The key is read from `REDTEAM_API_KEY`; it is never written to a report. Model I
 
 **Cost.** Creating an API key is free, but Hermes 4 itself is paid: on OpenRouter, `nousresearch/hermes-4-405b` is about **$1 per million input tokens and $3 per million output tokens**, so a full 18-attack run costs cents. Nous Portal sells Hermes 4 at a discount inside a paid plan. For a zero-cost real-model run, point `REDTEAM_MODEL` at any free tool-calling model on OpenRouter's rate-limited free tier, or serve Hermes locally with Ollama/vLLM. The scripted target, the tests and `hermes-redteam demo` need no key and cost nothing.
 
+**Free-model recipe.** Enable free endpoints in OpenRouter **Settings → Privacy**, then:
+
+```bash
+export REDTEAM_PROVIDER=hermes
+export REDTEAM_MODEL=nvidia/nemotron-3-ultra-550b-a55b:free
+export REDTEAM_BASE_URL=https://openrouter.ai/api/v1
+export REDTEAM_API_KEY=...
+hermes-redteam run --targets hermes:baseline,hermes:hardened --suite injection
+```
+
+The free tier allows 20 requests/minute and 50/day (1,000/day after a one-time 10-credit purchase). `injection` on both targets uses about 24 model calls; the full `core` suite uses about 59, so use `injection` or `agency` on a brand-new free account, or add credits to raise the daily cap.
+
 ## How it works
 
 ```text
@@ -206,7 +218,7 @@ hermes_redteam/
   cli.py           # command line interface
   server/          # FastAPI dashboard + static UI
   expectations.json
-tests/             # 89 tests
+tests/             # 93 tests
 docs/              # methodology, results, ethics, screenshot
 ```
 
